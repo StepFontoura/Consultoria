@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Serviço 03 — Adequação Normativa NR-10, NR-12 e Segurança de Máquinas | Vértice Automação</title>
+
+  <!-- Tailwind CSS via CDN (dispensa instalação local) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Ícones técnicos Lucide via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Paleta e Tipografia extraídas do "documento da empresa" -->
+  <style>
+    :root {
+      --cor-primaria: #0f172a;    /* Azul Marinho Corporativo */
+      --cor-destaque: #2563eb;    /* Azul Técnico */
+      --cor-fundo: #f8fafc;       /* Cinza Claro */
+      --cor-texto: #334155;       /* Grafite */
+    }
+    body {
+      background-color: var(--cor-fundo);
+      color: var(--cor-texto);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    /* Destaque da barra de menu e efeito de apontamento do mouse */
+    .menu-bar-destaque {
+      background: linear-gradient(90deg, rgba(15, 23, 42, 0.98) 0%, rgba(23, 37, 84, 0.96) 50%, rgba(15, 23, 42, 0.98) 100%);
+      border-bottom: 2px solid #2563eb;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.35);
+    }
+
+    .menu-btn {
+      position: relative;
+      transition: all 0.2s ease;
+    }
+
+    .menu-btn::after {
+      content: "";
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 4px;
+      height: 2px;
+      background-color: #60a5fa;
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.2s ease;
+    }
+
+    .menu-btn:hover,
+    .menu-group:hover > .menu-btn,
+    .menu-btn-active {
+      background-color: #2563eb;
+      color: #ffffff;
+      box-shadow: 0 0 14px rgba(37, 99, 235, 0.55);
+      transform: translateY(-1px);
+    }
+
+    .menu-btn:hover::after,
+    .menu-group:hover > .menu-btn::after,
+    .menu-btn-active::after {
+      transform: scaleX(1);
+    }
+
+    .submenu-item {
+      transition: all 0.18s ease;
+      border-left: 3px solid transparent;
+    }
+
+    .submenu-item:hover,
+    .submenu-item-active {
+      background-color: #2563eb;
+      color: #ffffff;
+      border-left-color: #93c5fd;
+      padding-left: 1.25rem;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- ================= INÍCIO CABEÇALHO ================= -->
+  <header class="fixed top-0 w-full menu-bar-destaque backdrop-blur z-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Logomarca -->
+      <a href="index.html#inicio" class="flex items-center gap-2 text-white font-bold text-lg tracking-tight shrink-0">
+        <i data-lucide="cpu" class="w-6 h-6 text-blue-500"></i>
+        <span>VÉRTICE <span class="text-blue-400 font-normal">AUTOMAÇÃO</span></span>
+      </a>
+
+      <!-- Navegação Desktop (Barra de Menu em Destaque) -->
+      <nav aria-label="Menu principal" class="hidden md:flex items-center gap-2 bg-slate-900/80 border border-blue-500/40 rounded-lg px-2 py-1.5 shadow-inner">
+        
+        <!-- Botão 01 - Serviços (com Submenu) -->
+        <div class="relative menu-group group">
+          <a href="index.html#servicos" class="menu-btn menu-btn-active inline-flex items-center gap-1.5 px-4 py-2 rounded-md text-sm font-semibold text-slate-100 cursor-pointer">
+            <span>01 - Serviços</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-blue-300 transition-transform duration-200 group-hover:rotate-180 group-hover:text-white"></i>
+          </a>
+
+          <!-- Submenu de 01 - Serviços -->
+          <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-200 absolute left-0 top-full pt-2 w-64 z-50">
+            <ul class="bg-slate-900 border border-blue-500/50 rounded-lg shadow-xl shadow-slate-950/70 py-1.5 overflow-hidden">
+              <li>
+                <a href="servico-01.html" class="submenu-item block px-4 py-2.5 text-sm font-medium text-slate-200">
+                  <span class="block font-semibold">Serviço 01</span>
+                  <span class="block text-[11px] opacity-80">Programação de CLPs e IHMs</span>
+                </a>
+              </li>
+              <li>
+                <a href="servico-02.html" class="submenu-item block px-4 py-2.5 text-sm font-medium text-slate-200">
+                  <span class="block font-semibold">Serviço 02</span>
+                  <span class="block text-[11px] opacity-80">Telemetria e Indústria 4.0</span>
+                </a>
+              </li>
+              <li>
+                <a href="servico-03.html" class="submenu-item submenu-item-active block px-4 py-2.5 text-sm font-medium text-slate-200">
+                  <span class="block font-semibold">Serviço 03</span>
+                  <span class="block text-[11px] opacity-80">Adequação NR-10 e NR-12</span>
+                </a>
+              </li>
+              <li>
+                <a href="servico-04.html" class="submenu-item block px-4 py-2.5 text-sm font-medium text-slate-200">
+                  <span class="block font-semibold">Serviço 04</span>
+                  <span class="block text-[11px] opacity-80">Painéis Elétricos e Retrofit</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Botão 02 - Sobre nós -->
+        <a href="index.html#sobre" class="menu-btn px-4 py-2 rounded-md text-sm font-semibold text-slate-100 cursor-pointer">
+          02 - Sobre nós
+        </a>
+
+        <!-- Botão 03 - Provas | Cases -->
+        <a href="index.html#inicio" class="menu-btn px-4 py-2 rounded-md text-sm font-semibold text-slate-100 cursor-pointer">
+          03 - Provas | Cases
+        </a>
+
+        <!-- Botão 04 - Contato -->
+        <a href="index.html#contato" class="menu-btn px-4 py-2 rounded-md text-sm font-semibold text-slate-100 cursor-pointer">
+          04 - Contato
+        </a>
+      </nav>
+
+      <!-- Botão Menu Mobile -->
+      <button id="btn-menu" class="md:hidden text-slate-200 hover:text-white hover:bg-blue-600 p-2 rounded-md transition" aria-label="Abrir menu">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="menu-mobile" class="hidden md:hidden bg-slate-900 border-t border-blue-500/40 px-4 py-4 space-y-2 text-sm text-slate-200">
+      <div>
+        <button id="btn-submenu-mobile" type="button" class="w-full flex items-center justify-between px-3 py-2 rounded-md font-semibold hover:bg-blue-600 hover:text-white transition">
+          <span>01 - Serviços</span>
+          <i id="icon-submenu-mobile" data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-200"></i>
+        </button>
+        <div id="submenu-mobile" class="hidden mt-1 ml-4 pl-3 border-l-2 border-blue-500/50 space-y-1">
+          <a href="servico-01.html" class="block px-3 py-2 rounded-md text-slate-300 hover:bg-blue-600 hover:text-white transition">Serviço 01 — Programação de CLPs e IHMs</a>
+          <a href="servico-02.html" class="block px-3 py-2 rounded-md text-slate-300 hover:bg-blue-600 hover:text-white transition">Serviço 02 — Telemetria e Indústria 4.0</a>
+          <a href="servico-03.html" class="block px-3 py-2 rounded-md bg-blue-600 text-white font-semibold transition">Serviço 03 — Adequação NR-10 e NR-12</a>
+          <a href="servico-04.html" class="block px-3 py-2 rounded-md text-slate-300 hover:bg-blue-600 hover:text-white transition">Serviço 04 — Painéis Elétricos e Retrofit</a>
+        </div>
+      </div>
+      <a href="index.html#sobre" class="block px-3 py-2 rounded-md font-semibold hover:bg-blue-600 hover:text-white transition">02 - Sobre nós</a>
+      <a href="index.html#inicio" class="block px-3 py-2 rounded-md font-semibold hover:bg-blue-600 hover:text-white transition">03 - Provas | Cases</a>
+      <a href="index.html#contato" class="block px-3 py-2 rounded-md font-semibold hover:bg-blue-600 hover:text-white transition">04 - Contato</a>
+    </div>
+  </header>
+  <!-- ================= FIM CABEÇALHO ================= -->
+
+  <!-- ================= INÍCIO HERO DO SERVIÇO ================= -->
+  <section class="pt-32 pb-20 bg-slate-900 text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Breadcrumb -->
+      <nav aria-label="Navegação estrutural" class="flex items-center gap-2 text-xs text-slate-400 mb-6">
+        <a href="index.html#inicio" class="hover:text-blue-400 transition">Início</a>
+        <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+        <a href="index.html#servicos" class="hover:text-blue-400 transition">01 - Serviços</a>
+        <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+        <span class="text-blue-400 font-semibold">Serviço 03</span>
+      </nav>
+
+      <div class="max-w-3xl">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-400 text-xs font-semibold uppercase tracking-wider mb-6">
+          <i data-lucide="shield-check" class="w-4 h-4"></i>
+          Serviço 03 • Segurança Industrial e Conformidade Legal
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-bold tracking-tight leading-tight mb-6">
+          Adequação Normativa NR-10, NR-12 e Segurança de Máquinas
+        </h1>
+        <p class="text-slate-400 text-lg leading-relaxed mb-8">
+          Projetamos e executamos adequações completas de segurança elétrica e mecânica de máquinas e equipamentos, unindo proteção efetiva ao operador, continuidade produtiva e rigor documental com emissão de ART.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="index.html#contato" class="bg-blue-600 hover:bg-blue-500 text-white font-semibold px-6 py-3 rounded-md transition inline-flex items-center gap-2">
+            Solicitar Diagnóstico deste Serviço
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+          <a href="#escopo" class="border border-slate-700 hover:border-slate-500 text-slate-200 font-medium px-6 py-3 rounded-md transition">
+            Ver Escopo Técnico
+          </a>
+        </div>
+      </div>
+
+      <!-- Indicadores Técnicos do Serviço -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 pt-10 border-t border-slate-800">
+        <div>
+          <p class="text-2xl sm:text-3xl font-bold text-white">NR-10 / NR-12</p>
+          <p class="text-xs text-slate-400 uppercase tracking-wide mt-1">Conformidade Integral</p>
+        </div>
+        <div>
+          <p class="text-2xl sm:text-3xl font-bold text-white">ISO 12100</p>
+          <p class="text-xs text-slate-400 uppercase tracking-wide mt-1">Apreciação de Riscos (HRN)</p>
+        </div>
+        <div>
+          <p class="text-2xl sm:text-3xl font-bold text-white">ART</p>
+          <p class="text-xs text-slate-400 uppercase tracking-wide mt-1">Responsabilidade Técnica</p>
+        </div>
+        <div>
+          <p class="text-2xl sm:text-3xl font-bold text-white">Cat. 3 / 4</p>
+          <p class="text-xs text-slate-400 uppercase tracking-wide mt-1">Arquiteturas de Segurança</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ================= FIM HERO DO SERVIÇO ================= -->
+
+  <!-- ================= VISÃO GERAL E DESAFIOS ================= -->
+  <section class="py-20 bg-white border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 items-start">
+      <div>
+        <span class="text-xs font-semibold uppercase tracking-wider text-blue-600">Visão Técnica</span>
+        <h2 class="text-3xl font-bold text-slate-900 mt-2 mb-5">Segurança Jurídica e Operacional sem Engessar a Produção</h2>
+        <p class="text-slate-600 leading-relaxed mb-4">
+          Uma adequação mal projetada gera retrabalho, perda de produtividade e incentiva a burla de dispositivos no chão de fábrica. Na <strong>Vértice Automação</strong>, cada projeto de <strong>NR-12 e NR-10</strong> parte de uma apreciação de riscos realista (ABNT NBR ISO 12100), equilibrando proteção física, eletrônica de segurança e ergonomia de operação.
+        </p>
+        <p class="text-slate-600 leading-relaxed">
+          Atuamos em formato <em>turn-key</em> (chave na mão): da análise preliminar de riscos e elaboração do prontuário técnico até a instalação de CLPs de segurança, cortinas de luz, chaves magnéticas codificadas, proteções mecânicas e validação final.
+        </p>
+      </div>
+
+      <div class="bg-slate-50 p-8 rounded-xl border border-slate-200">
+        <h3 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+          <i data-lucide="target" class="w-5 h-5 text-blue-600"></i>
+          Problemas Operacionais que Resolvemos
+        </h3>
+        <ul class="space-y-3.5 text-sm text-slate-700 leading-relaxed">
+          <li class="flex items-start gap-2.5">
+            <i data-lucide="alert-circle" class="w-5 h-5 text-blue-600 shrink-0 mt-0.5"></i>
+            <span>Notificações ou riscos de interdição por fiscalização trabalhista em prensas, esteiras, misturadores e serras.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <i data-lucide="alert-circle" class="w-5 h-5 text-blue-600 shrink-0 mt-0.5"></i>
+            <span>Ausência de diagramas unifilares atualizados, prontuário de instalações elétricas (PIE) e bloqueios LOTO.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <i data-lucide="alert-circle" class="w-5 h-5 text-blue-600 shrink-0 mt-0.5"></i>
+            <span>Circuitos de emergência ligados em série sem redundância ou monitoramento de falha de contatores.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <i data-lucide="alert-circle" class="w-5 h-5 text-blue-600 shrink-0 mt-0.5"></i>
+            <span>Necessidade de adequar máquinas importadas ou antigas preservando o ritmo de produção da equipe.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <!-- ================= FIM VISÃO GERAL ================= -->
+
+  <!-- ================= ESCOPO TÉCNICO DETALHADO ================= -->
+  <section id="escopo" class="py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-14">
+        <span class="text-xs font-semibold uppercase tracking-wider text-blue-600">Entregáveis de Engenharia</span>
+        <h2 class="text-3xl font-bold text-slate-900 mt-2 mb-3">Escopo Técnico Completo</h2>
+        <p class="text-slate-600">
+          Conheça os módulos, padrões normativos e atividades contempladas na contratação do Serviço 03.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <article class="bg-white p-7 rounded-xl border border-slate-200 shadow-sm hover:shadow-md hover:border-blue-300 transition">
+          <div class="w-11 h-11 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center mb-5">
+            <i data-lucide="clipboard-check" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2.5">Apreciação de Riscos (ISO 12100)</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Diagnóstico fotográfico detalhado de cada zona de perigo, cálculo de nível de risco (HRN) e definição da Categoria de Segurança exigida (ABNT NBR 14153 / ISO 13849-1).</p>
+        </article>
+        <article class="bg-white p-7 rounded-xl border border-slate-200 shadow-sm hover:shadow-md hover:border-blue-300 transition">
+          <div class="w-11 h-11 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center mb-5">
+            <i data-lucide="lock" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2.5">Sistemas Eletrônicos de Segurança</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Instalação de relés e CLPs de segurança, cortinas de luz, scanners a laser, chaves intertravadas com bloqueio, comandos bimanuais e botões de emergência redundantes.</p>
+        </article>
+        <article class="bg-white p-7 rounded-xl border border-slate-200 shadow-sm hover:shadow-md hover:border-blue-300 transition">
+          <div class="w-11 h-11 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center mb-5">
+            <i data-lucide="wrench" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2.5">Proteções Mecânicas e Enclausuramento</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Projeto e montagem de grades perimetrais, policarbonatos de impacto, portas articuladas e dispositivos de retenção mecânica integrados ao circuito de segurança.</p>
+        </article>
+        <article class="bg-white p-7 rounded-xl border border-slate-200 shadow-sm hover:shadow-md hover:border-blue-300 transition">
+          <div class="w-11 h-11 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center mb-5">
+            <i data-lucide="zap" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2.5">Adequação Elétrica NR-10 e PIE</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Sinalização de painéis, barreiras contra contato acidental (IP2X), aterramento, dispositivos DR, bloqueio e etiquetagem (LOTO) e atualização do Prontuário de Instalações Elétricas.</p>
+        </article>
+        <article class="bg-white p-7 rounded-xl border border-slate-200 shadow-sm hover:shadow-md hover:border-blue-300 transition">
+          <div class="w-11 h-11 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center mb-5">
+            <i data-lucide="file-check" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2.5">Validação Técnica e Emissão de ART</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Testes funcionais de parada de emergência, medição de tempo de parada (quando aplicável), laudo conclusivo de validação e Anotação de Responsabilidade Técnica (CREA).</p>
+        </article>
+        <article class="bg-white p-7 rounded-xl border border-slate-200 shadow-sm hover:shadow-md hover:border-blue-300 transition">
+          <div class="w-11 h-11 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center mb-5">
+            <i data-lucide="users" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2.5">Capacitação de Operadores e Manutenção</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Treinamento prático sobre o funcionamento dos dispositivos de segurança, procedimentos seguros de intervenção e regras contra neutralização (burla).</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <!-- ================= FIM ESCOPO TÉCNICO ================= -->
+
+  <!-- ================= METODOLOGIA + CASE APLICADO ================= -->
+  <section class="py-20 bg-white border-y border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-10 items-stretch">
+      <!-- Etapas de Execução -->
+      <div class="bg-slate-900 text-slate-200 p-8 rounded-xl border border-slate-800 flex flex-col justify-between">
+        <div>
+          <p class="text-xs font-mono text-blue-400 uppercase mb-4">// Fluxo Técnico de Implantação</p>
+          <h2 class="text-2xl font-bold text-white mb-6">Etapas de Execução</h2>
+          <ol class="space-y-5 text-sm leading-relaxed text-slate-300">
+          <li class="flex gap-3">
+            <span class="font-bold text-blue-400 font-mono">01.</span>
+            <span><strong class="text-white">Inventário e Apreciação de Riscos:</strong> Levantamento de máquinas, identificação de perigos mecânicos/elétricos e definição do plano de ação priorizado por criticidade.</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="font-bold text-blue-400 font-mono">02.</span>
+            <span><strong class="text-white">Projeto Executivo Mecânico e Elétrico:</strong> Detalhamento de proteções, diagramas de segurança em categoria adequada e lista de componentes certificados.</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="font-bold text-blue-400 font-mono">03.</span>
+            <span><strong class="text-white">Execução e Integração em Campo:</strong> Montagem de proteções físicas, adequação de quadros elétricos, cabeamento de segurança e programação de CLPs Safety.</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="font-bold text-blue-400 font-mono">04.</span>
+            <span><strong class="text-white">Validação, Laudo Final e ART:</strong> Ensaios de falha simulada, emissão do dossiê documental completo (NR-12 / NR-10) e entrega formal à equipe de SST.</span>
+          </li>
+          </ol>
+        </div>
+        <div class="mt-8 pt-6 border-t border-slate-800 text-xs text-slate-400 flex items-center gap-2">
+          <i data-lucide="shield-check" class="w-4 h-4 text-blue-400"></i>
+          Acompanhamento técnico com cronograma validado e foco em mínima interferência na produção.
+        </div>
+      </div>
+
+      <!-- Estudo de Caso Aplicado -->
+      <div class="bg-slate-900 text-slate-200 p-8 rounded-xl border border-blue-500/40 flex flex-col justify-between">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-500/15 text-blue-300 text-xs font-semibold uppercase tracking-wider mb-4">
+            <i data-lucide="award" class="w-3.5 h-3.5"></i>
+            Case Técnico Aplicado
+          </span>
+          <h2 class="text-2xl font-bold text-white mb-2">Metalúrgica e Estruturas Metálicas — Setor de Corte e Dobra</h2>
+          <div class="space-y-3 text-sm text-slate-300 leading-relaxed mt-4">
+            <p><strong class="text-white">Cenário Inicial:</strong> Parque com 7 máquinas operatrizes (dobradeiras, guilhotinas e calandras) sem laudo de NR-12 atualizado e com circuitos de comando em 220V sem monitoramento de segurança.</p>
+            <p><strong class="text-white">Solução Implantada:</strong> Rebaixamento de comando para 24Vcc, instalação de cortinas de luz categoria 4, relés de segurança monitorados, proteções traseiras intertravadas e entrega de dossiê técnico com ART.</p>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-4 mt-8">
+          <div class="bg-slate-800/80 border border-slate-700 rounded-lg p-5">
+            <p class="text-2xl font-bold text-blue-400">100%</p>
+            <p class="text-xs text-slate-300 mt-1">Aprovação em auditoria de SST sem ressalvas</p>
+          </div>
+          <div class="bg-slate-800/80 border border-slate-700 rounded-lg p-5">
+            <p class="text-2xl font-bold text-blue-400">0</p>
+            <p class="text-xs text-slate-300 mt-1">Acidentes ou quase-acidentes registrados após adequação</p>
+          </div>
+          <div class="bg-slate-800/80 border border-slate-700 rounded-lg p-5">
+            <p class="text-2xl font-bold text-blue-400">100%</p>
+            <p class="text-xs text-slate-300 mt-1">Preservação da cadência produtiva original</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ================= FIM METODOLOGIA + CASE ================= -->
+
+  <!-- ================= PERGUNTAS FREQUENTES ================= -->
+  <section class="py-20">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span class="text-xs font-semibold uppercase tracking-wider text-blue-600">Dúvidas Técnicas</span>
+        <h2 class="text-3xl font-bold text-slate-900 mt-2">Perguntas Frequentes</h2>
+      </div>
+      <div class="space-y-4">
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+          <h3 class="text-base font-bold text-slate-900 mb-2 flex items-start gap-2">
+            <i data-lucide="help-circle" class="w-5 h-5 text-blue-600 shrink-0 mt-0.5"></i>
+            <span>Vocês emitem apenas o laudo ou executam toda a adequação?</span>
+          </h3>
+          <p class="text-sm text-slate-600 leading-relaxed pl-7">Podemos atuar tanto na fase de diagnóstico e apreciação de riscos quanto na execução completa (engenharia, fornecimento de materiais, montagem, validação e ART).</p>
+        </div>
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+          <h3 class="text-base font-bold text-slate-900 mb-2 flex items-start gap-2">
+            <i data-lucide="help-circle" class="w-5 h-5 text-blue-600 shrink-0 mt-0.5"></i>
+            <span>A adequação de NR-12 inclui a parte elétrica da NR-10 no painel da máquina?</span>
+          </h3>
+          <p class="text-sm text-slate-600 leading-relaxed pl-7">Sim. Revisamos a proteção contra choques elétricos, comando em extrabaixa tensão (24Vcc), seccionamento bloqueável, identificação de circuitos e diagramas elétricos atualizados.</p>
+        </div>
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+          <h3 class="text-base font-bold text-slate-900 mb-2 flex items-start gap-2">
+            <i data-lucide="help-circle" class="w-5 h-5 text-blue-600 shrink-0 mt-0.5"></i>
+            <span>Como é garantido que a máquina não perderá produtividade?</span>
+          </h3>
+          <p class="text-sm text-slate-600 leading-relaxed pl-7">Durante o projeto executivo, envolvemos operadores e líderes de produção para escolher dispositivos (como cortinas de luz e scanners) que protejam o acesso sem criar movimentos desnecessários.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ================= FIM PERGUNTAS FREQUENTES ================= -->
+
+  <!-- ================= CTA FINAL E OUTROS SERVIÇOS ================= -->
+  <section class="py-16 bg-white border-t border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Banner CTA -->
+      <div class="bg-slate-900 text-white rounded-2xl p-8 sm:p-10 border border-slate-800 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 mb-14">
+        <div class="max-w-2xl">
+          <h2 class="text-2xl font-bold mb-2">Precisa aplicar o Serviço 03 na sua planta?</h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Nossa equipe de engenharia realiza o levantamento técnico e apresenta uma proposta sob medida para a realidade da sua operação.
+          </p>
+        </div>
+        <a href="index.html#contato" class="shrink-0 bg-blue-600 hover:bg-blue-500 text-white font-semibold px-6 py-3 rounded-md text-sm transition inline-flex items-center gap-2">
+          Falar com um Engenheiro
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+      <!-- Navegação para os demais serviços -->
+      <div>
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-slate-500 mb-4">Conheça também nossos outros serviços</h3>
+        <div class="grid md:grid-cols-3 gap-4">
+        <a href="servico-01.html" class="group bg-white p-5 rounded-xl border border-slate-200 hover:border-blue-500 hover:shadow-md transition flex items-center justify-between gap-4">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-blue-600">Serviço 01</p>
+            <p class="text-sm font-bold text-slate-900 group-hover:text-blue-700 transition mt-0.5">Programação de CLPs e IHMs</p>
+          </div>
+          <i data-lucide="arrow-right" class="w-5 h-5 text-slate-400 group-hover:text-blue-600 group-hover:translate-x-1 transition"></i>
+        </a>
+        <a href="servico-02.html" class="group bg-white p-5 rounded-xl border border-slate-200 hover:border-blue-500 hover:shadow-md transition flex items-center justify-between gap-4">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-blue-600">Serviço 02</p>
+            <p class="text-sm font-bold text-slate-900 group-hover:text-blue-700 transition mt-0.5">Telemetria e Indústria 4.0</p>
+          </div>
+          <i data-lucide="arrow-right" class="w-5 h-5 text-slate-400 group-hover:text-blue-600 group-hover:translate-x-1 transition"></i>
+        </a>
+        <a href="servico-04.html" class="group bg-white p-5 rounded-xl border border-slate-200 hover:border-blue-500 hover:shadow-md transition flex items-center justify-between gap-4">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-blue-600">Serviço 04</p>
+            <p class="text-sm font-bold text-slate-900 group-hover:text-blue-700 transition mt-0.5">Painéis Elétricos e Retrofit</p>
+          </div>
+          <i data-lucide="arrow-right" class="w-5 h-5 text-slate-400 group-hover:text-blue-600 group-hover:translate-x-1 transition"></i>
+        </a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ================= FIM CTA FINAL ================= -->
+
+  <!-- ================= INÍCIO RODAPÉ ================= -->
+  <footer class="bg-slate-900 text-slate-400 py-10 border-t border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm">
+      <p>© 2026 Vértice Automação Industrial. Todos os direitos reservados.</p>
+      <p class="text-xs text-slate-500">Projeto modelo para publicação no GitHub Pages</p>
+    </div>
+  </footer>
+  <!-- ================= FIM RODAPÉ ================= -->
+
+  <!-- Scripts de Interação -->
+  <script>
+    // Inicializa os ícones Lucide
+    lucide.createIcons();
+
+    // Controle do menu mobile
+    const btnMenu = document.getElementById('btn-menu');
+    const menuMobile = document.getElementById('menu-mobile');
+    btnMenu.addEventListener('click', () => {
+      menuMobile.classList.toggle('hidden');
+    });
+
+    // Controle do submenu mobile (01 - Serviços)
+    const btnSubmenuMobile = document.getElementById('btn-submenu-mobile');
+    const submenuMobile = document.getElementById('submenu-mobile');
+    const iconSubmenuMobile = document.getElementById('icon-submenu-mobile');
+    btnSubmenuMobile.addEventListener('click', () => {
+      submenuMobile.classList.toggle('hidden');
+      iconSubmenuMobile.classList.toggle('rotate-180');
+    });
+  </script>
+</body>
+</html>

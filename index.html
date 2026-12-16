@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vértice Automação | Engenharia e Eficiência Industrial</title>
+
+  <!-- Tailwind CSS via CDN (dispensa instalação local) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Ícones técnicos Lucide via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Paleta e Tipografia extraídas do "documento da empresa" -->
+  <style>
+    :root {
+      --cor-primaria: #0f172a;    /* Azul Marinho Corporativo */
+      --cor-destaque: #2563eb;    /* Azul Técnico */
+      --cor-fundo: #f8fafc;       /* Cinza Claro */
+      --cor-texto: #334155;       /* Grafite */
+    }
+    body {
+      background-color: var(--cor-fundo);
+      color: var(--cor-texto);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    /* Destaque da barra de menu e efeito de apontamento do mouse */
+    .menu-bar-destaque {
+      background: linear-gradient(90deg, rgba(15, 23, 42, 0.98) 0%, rgba(23, 37, 84, 0.96) 50%, rgba(15, 23, 42, 0.98) 100%);
+      border-bottom: 2px solid #2563eb;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.35);
+    }
+
+    .menu-btn {
+      position: relative;
+      transition: all 0.2s ease;
+    }
+
+    .menu-btn::after {
+      content: "";
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 4px;
+      height: 2px;
+      background-color: #60a5fa;
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.2s ease;
+    }
+
+    .menu-btn:hover,
+    .menu-group:hover > .menu-btn,
+    .menu-btn-active {
+      background-color: #2563eb;
+      color: #ffffff;
+      box-shadow: 0 0 14px rgba(37, 99, 235, 0.55);
+      transform: translateY(-1px);
+    }
+
+    .menu-btn:hover::after,
+    .menu-group:hover > .menu-btn::after,
+    .menu-btn-active::after {
+      transform: scaleX(1);
+    }
+
+    .submenu-item {
+      transition: all 0.18s ease;
+      border-left: 3px solid transparent;
+    }
+
+    .submenu-item:hover,
+    .submenu-item-active {
+      background-color: #2563eb;
+      color: #ffffff;
+      border-left-color: #93c5fd;
+      padding-left: 1.25rem;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- ================= INÍCIO CABEÇALHO ================= -->
+  <header class="fixed top-0 w-full menu-bar-destaque backdrop-blur z-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Logomarca -->
+      <a href="#inicio" class="flex items-center gap-2 text-white font-bold text-lg tracking-tight shrink-0">
+        <i data-lucide="cpu" class="w-6 h-6 text-blue-500"></i>
+        <span>VÉRTICE <span class="text-blue-400 font-normal">AUTOMAÇÃO</span></span>
+      </a>
+
+      <!-- Navegação Desktop (Barra de Menu em Destaque) -->
+      <nav aria-label="Menu principal" class="hidden md:flex items-center gap-2 bg-slate-900/80 border border-blue-500/40 rounded-lg px-2 py-1.5 shadow-inner">
+        
+        <!-- Botão 01 - Serviços (com Submenu) -->
+        <div class="relative menu-group group">
+          <a href="#servicos" class="menu-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-md text-sm font-semibold text-slate-100 cursor-pointer">
+            <span>01 - Serviços</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-blue-300 transition-transform duration-200 group-hover:rotate-180 group-hover:text-white"></i>
+          </a>
+
+          <!-- Submenu de 01 - Serviços -->
+          <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-200 absolute left-0 top-full pt-2 w-64 z-50">
+            <ul class="bg-slate-900 border border-blue-500/50 rounded-lg shadow-xl shadow-slate-950/70 py-1.5 overflow-hidden">
+              <li>
+                <a href="servico-01.html" class="submenu-item block px-4 py-2.5 text-sm font-medium text-slate-200">
+                  <span class="block font-semibold">Serviço 01</span>
+                  <span class="block text-[11px] opacity-80">Programação de CLPs e IHMs</span>
+                </a>
+              </li>
+              <li>
+                <a href="servico-02.html" class="submenu-item block px-4 py-2.5 text-sm font-medium text-slate-200">
+                  <span class="block font-semibold">Serviço 02</span>
+                  <span class="block text-[11px] opacity-80">Telemetria e Indústria 4.0</span>
+                </a>
+              </li>
+              <li>
+                <a href="servico-03.html" class="submenu-item block px-4 py-2.5 text-sm font-medium text-slate-200">
+                  <span class="block font-semibold">Serviço 03</span>
+                  <span class="block text-[11px] opacity-80">Adequação NR-10 e NR-12</span>
+                </a>
+              </li>
+              <li>
+                <a href="servico-04.html" class="submenu-item block px-4 py-2.5 text-sm font-medium text-slate-200">
+                  <span class="block font-semibold">Serviço 04</span>
+                  <span class="block text-[11px] opacity-80">Painéis Elétricos e Retrofit</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Botão 02 - Sobre nós -->
+        <a href="#sobre" class="menu-btn px-4 py-2 rounded-md text-sm font-semibold text-slate-100 cursor-pointer">
+          02 - Sobre nós
+        </a>
+
+        <!-- Botão 03 - Provas | Cases -->
+        <a href="#inicio" class="menu-btn px-4 py-2 rounded-md text-sm font-semibold text-slate-100 cursor-pointer">
+          03 - Provas | Cases
+        </a>
+
+        <!-- Botão 04 - Contato -->
+        <a href="#contato" class="menu-btn px-4 py-2 rounded-md text-sm font-semibold text-slate-100 cursor-pointer">
+          04 - Contato
+        </a>
+      </nav>
+
+      <!-- Botão Menu Mobile -->
+      <button id="btn-menu" class="md:hidden text-slate-200 hover:text-white hover:bg-blue-600 p-2 rounded-md transition" aria-label="Abrir menu">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="menu-mobile" class="hidden md:hidden bg-slate-900 border-t border-blue-500/40 px-4 py-4 space-y-2 text-sm text-slate-200">
+      <div>
+        <button id="btn-submenu-mobile" type="button" class="w-full flex items-center justify-between px-3 py-2 rounded-md font-semibold hover:bg-blue-600 hover:text-white transition">
+          <span>01 - Serviços</span>
+          <i id="icon-submenu-mobile" data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-200"></i>
+        </button>
+        <div id="submenu-mobile" class="hidden mt-1 ml-4 pl-3 border-l-2 border-blue-500/50 space-y-1">
+          <a href="servico-01.html" class="block px-3 py-2 rounded-md text-slate-300 hover:bg-blue-600 hover:text-white transition">Serviço 01 — Programação de CLPs e IHMs</a>
+          <a href="servico-02.html" class="block px-3 py-2 rounded-md text-slate-300 hover:bg-blue-600 hover:text-white transition">Serviço 02 — Telemetria e Indústria 4.0</a>
+          <a href="servico-03.html" class="block px-3 py-2 rounded-md text-slate-300 hover:bg-blue-600 hover:text-white transition">Serviço 03 — Adequação NR-10 e NR-12</a>
+          <a href="servico-04.html" class="block px-3 py-2 rounded-md text-slate-300 hover:bg-blue-600 hover:text-white transition">Serviço 04 — Painéis Elétricos e Retrofit</a>
+        </div>
+      </div>
+      <a href="#sobre" class="block px-3 py-2 rounded-md font-semibold hover:bg-blue-600 hover:text-white transition">02 - Sobre nós</a>
+      <a href="#inicio" class="block px-3 py-2 rounded-md font-semibold hover:bg-blue-600 hover:text-white transition">03 - Provas | Cases</a>
+      <a href="#contato" class="block px-3 py-2 rounded-md font-semibold hover:bg-blue-600 hover:text-white transition">04 - Contato</a>
+    </div>
+  </header>
+  <!-- ================= FIM CABEÇALHO ================= -->
+
+  <!-- ================= INÍCIO SEÇÃO HERO ================= -->
+  <section id="inicio" class="pt-32 pb-20 bg-slate-900 text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-400 text-xs font-semibold uppercase tracking-wider mb-6">
+          <i data-lucide="shield-check" class="w-4 h-4"></i>
+          Engenharia de Precisão • Norma NR-12
+        </span>
+        <h1 class="text-4xl sm:text-5xl font-bold tracking-tight leading-tight mb-6">
+          Automação industrial projetada para reduzir paradas e elevar a produtividade.
+        </h1>
+        <p class="text-slate-400 text-lg leading-relaxed mb-8">
+          Integramos painéis elétricos, CLPs e monitoramento em tempo real para indústrias que exigem previsibilidade operacional e conformidade técnica.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="#contato" class="bg-blue-600 hover:bg-blue-500 text-white font-semibold px-6 py-3 rounded-md transition inline-flex items-center gap-2">
+            Falar com um Engenheiro
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+          <a href="#servicos" class="border border-slate-700 hover:border-slate-500 text-slate-200 font-medium px-6 py-3 rounded-md transition">
+            Conhecer Soluções
+          </a>
+        </div>
+      </div>
+
+      <!-- Indicadores Técnicos -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 pt-10 border-t border-slate-800">
+        <div>
+          <p class="text-3xl font-bold text-white">+140</p>
+          <p class="text-xs text-slate-400 uppercase tracking-wide mt-1">Projetos Entregues</p>
+        </div>
+        <div>
+          <p class="text-3xl font-bold text-white">99,4%</p>
+          <p class="text-xs text-slate-400 uppercase tracking-wide mt-1">Disponibilidade Média</p>
+        </div>
+        <div>
+          <p class="text-3xl font-bold text-white">24/7</p>
+          <p class="text-xs text-slate-400 uppercase tracking-wide mt-1">Suporte Técnico</p>
+        </div>
+        <div>
+          <p class="text-3xl font-bold text-white">ISO 9001</p>
+          <p class="text-xs text-slate-400 uppercase tracking-wide mt-1">Padrão de Qualidade</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ================= FIM SEÇÃO HERO ================= -->
+
+  <!-- ================= INÍCIO SOLUÇÕES / SERVIÇOS ================= -->
+  <section id="servicos" class="py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-14">
+        <h2 class="text-3xl font-bold text-slate-900 mb-3">Soluções Técnicas</h2>
+        <p class="text-slate-600">
+          Atuamos do diagnóstico em chão de fábrica até o comissionamento completo da linha de produção.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Card 1 -->
+        <article class="bg-white p-8 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition">
+          <div class="w-12 h-12 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center mb-6">
+            <i data-lucide="sliders" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 mb-3">Programação de CLPs e IHMs</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Desenvolvimento de lógica industrial sob medida com documentação completa, garantindo operação intuitiva e manutenção rápida.
+          </p>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="bg-white p-8 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition">
+          <div class="w-12 h-12 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center mb-6">
+            <i data-lucide="activity" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 mb-3">Telemetria e Indústria 4.0</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Coleta de dados de sensores em tempo real para painéis gerenciais, permitindo manutenção preditiva e redução de custos energéticos.
+          </p>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="bg-white p-8 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition">
+          <div class="w-12 h-12 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center mb-6">
+            <i data-lucide="zap" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 mb-3">Adequação NR-10 e NR-12</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Retrofit de painéis elétricos e implantação de sistemas de segurança de máquinas com laudo técnico e ART.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <!-- ================= FIM SOLUÇÕES / SERVIÇOS ================= -->
+
+  <!-- ================= INÍCIO SOBRE A EMPRESA ================= -->
+  <section id="sobre" class="py-20 bg-white border-y border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 items-center">
+      <div>
+        <h2 class="text-3xl font-bold text-slate-900 mb-4">Compromisso com a Engenharia Aplicada</h2>
+        <p class="text-slate-600 leading-relaxed mb-4">
+          A <strong>Vértice Automação</strong> nasceu com o propósito de levar tecnologia confiável e mensurável para operações industriais e logísticas de médio e grande porte.
+        </p>
+        <p class="text-slate-600 leading-relaxed mb-6">
+          Cada projeto segue rigoroso controle de escopo, testes em bancada e treinamento prático para a equipe interna do cliente.
+        </p>
+        <ul class="space-y-3 text-sm text-slate-700">
+          <li class="flex items-center gap-2">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-blue-600"></i>
+            Documentação técnica e diagramas elétricos padronizados
+          </li>
+          <li class="flex items-center gap-2">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-blue-600"></i>
+            Equipe certificada em normas de segurança industrial
+          </li>
+          <li class="flex items-center gap-2">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-blue-600"></i>
+            Atendimento regional com resposta rápida em campo
+          </li>
+        </ul>
+      </div>
+
+      <!-- Quadro Técnico Ilustrativo -->
+      <div class="bg-slate-900 text-slate-200 p-8 rounded-xl border border-slate-800">
+        <p class="text-xs font-mono text-blue-400 uppercase mb-4">// Metodologia de Entrega</p>
+        <ol class="space-y-4 text-sm">
+          <li class="flex gap-3">
+            <span class="font-bold text-blue-400">01.</span>
+            <span><strong>Diagnóstico Técnico:</strong> Levantamento de gargalos e requisitos normativos.</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="font-bold text-blue-400">02.</span>
+            <span><strong>Projeto e Prototipagem:</strong> Arquitetura elétrica, lógica e simulação local.</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="font-bold text-blue-400">03.</span>
+            <span><strong>Implantação e Testes:</strong> Comissionamento assistido sem interromper a operação.</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="font-bold text-blue-400">04.</span>
+            <span><strong>Entrega e Treinamento:</strong> Capacitação dos operadores e suporte contínuo.</span>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+  <!-- ================= FIM SOBRE A EMPRESA ================= -->
+
+  <!-- ================= INÍCIO CONTATO ================= -->
+  <section id="contato" class="py-20">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-white p-8 sm:p-10 rounded-xl border border-slate-200 shadow-sm">
+        <h2 class="text-2xl font-bold text-slate-900 mb-2">Solicite um Diagnóstico Técnico</h2>
+        <p class="text-sm text-slate-600 mb-6">
+          Preencha os dados abaixo para simular o envio de uma solicitação comercial.
+        </p>
+
+        <form id="form-contato" class="space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="nome" class="block text-xs font-semibold text-slate-700 uppercase mb-1">Nome Completo</label>
+              <input type="text" id="nome" required placeholder="Ex: Carlos Eduardo"
+                class="w-full px-4 py-2.5 rounded-md border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+            </div>
+            <div>
+              <label for="empresa" class="block text-xs font-semibold text-slate-700 uppercase mb-1">Empresa</label>
+              <input type="text" id="empresa" required placeholder="Ex: Indústria Alfa Ltda"
+                class="w-full px-4 py-2.5 rounded-md border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+            </div>
+          </div>
+
+          <div>
+            <label for="mensagem" class="block text-xs font-semibold text-slate-700 uppercase mb-1">Descrição da Demanda</label>
+            <textarea id="mensagem" rows="4" required placeholder="Descreva brevemente o projeto ou necessidade técnica..."
+              class="w-full px-4 py-2.5 rounded-md border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600"></textarea>
+          </div>
+
+          <button type="submit" class="w-full sm:w-auto bg-blue-600 hover:bg-blue-500 text-white font-semibold px-6 py-3 rounded-md text-sm transition">
+            Enviar Solicitação
+          </button>
+
+          <!-- Retorno visual de envio -->
+          <p id="msg-sucesso" class="hidden text-sm text-emerald-700 bg-emerald-50 border border-emerald-200 px-4 py-3 rounded-md">
+            Solicitação registrada com sucesso! Nossa equipe técnica retornará em breve.
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+  <!-- ================= FIM CONTATO ================= -->
+
+  <!-- ================= INÍCIO RODAPÉ ================= -->
+  <footer class="bg-slate-900 text-slate-400 py-10 border-t border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm">
+      <p>© 2026 Vértice Automação Industrial. Todos os direitos reservados.</p>
+      <p class="text-xs text-slate-500">Projeto modelo para publicação no GitHub Pages</p>
+    </div>
+  </footer>
+  <!-- ================= FIM RODAPÉ ================= -->
+
+  <!-- Scripts de Interação -->
+  <script>
+    // Inicializa os ícones Lucide
+    lucide.createIcons();
+
+    // Controle do menu mobile
+    const btnMenu = document.getElementById('btn-menu');
+    const menuMobile = document.getElementById('menu-mobile');
+    btnMenu.addEventListener('click', () => {
+      menuMobile.classList.toggle('hidden');
+    });
+
+    // Controle do submenu mobile (01 - Serviços)
+    const btnSubmenuMobile = document.getElementById('btn-submenu-mobile');
+    const submenuMobile = document.getElementById('submenu-mobile');
+    const iconSubmenuMobile = document.getElementById('icon-submenu-mobile');
+    btnSubmenuMobile.addEventListener('click', () => {
+      submenuMobile.classList.toggle('hidden');
+      iconSubmenuMobile.classList.toggle('rotate-180');
+    });
+
+    // Simulação de envio do formulário
+    const form = document.getElementById('form-contato');
+    const msgSucesso = document.getElementById('msg-sucesso');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      msgSucesso.classList.remove('hidden');
+      form.reset();
+    });
+  </script>
+</body>
+</html>
