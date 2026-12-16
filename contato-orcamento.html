@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>04.1 - Formulário de Orçamento | Vértice Automação</title>
+
+  <!-- Tailwind CSS via CDN (dispensa instalação local) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Ícones técnicos Lucide via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Paleta e Tipografia extraídas do "documento da empresa" -->
+  <style>
+    :root {
+      --cor-primaria: #0f172a;    /* Azul Marinho Corporativo */
+      --cor-destaque: #2563eb;    /* Azul Técnico */
+      --cor-fundo: #f8fafc;       /* Cinza Claro */
+      --cor-texto: #334155;       /* Grafite */
+    }
+    body {
+      background-color: var(--cor-fundo);
+      color: var(--cor-texto);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    /* Destaque da barra de menu e efeito de apontamento do mouse */
+    .menu-bar-destaque {
+      background: linear-gradient(90deg, rgba(15, 23, 42, 0.98) 0%, rgba(23, 37, 84, 0.96) 50%, rgba(15, 23, 42, 0.98) 100%);
+      border-bottom: 2px solid #2563eb;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.35);
+    }
+
+    .menu-btn {
+      position: relative;
+      transition: all 0.2s ease;
+    }
+
+    .menu-btn::after {
+      content: "";
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 4px;
+      height: 2px;
+      background-color: #60a5fa;
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.2s ease;
+    }
+
+    .menu-btn:hover,
+    .menu-group:hover > .menu-btn,
+    .menu-btn-active {
+      background-color: #2563eb;
+      color: #ffffff;
+      box-shadow: 0 0 14px rgba(37, 99, 235, 0.55);
+      transform: translateY(-1px);
+    }
+
+    .menu-btn:hover::after,
+    .menu-group:hover > .menu-btn::after,
+    .menu-btn-active::after {
+      transform: scaleX(1);
+    }
+
+    .submenu-item {
+      transition: all 0.18s ease;
+      border-left: 3px solid transparent;
+    }
+
+    .submenu-item:hover,
+    .submenu-item-active {
+      background-color: #2563eb;
+      color: #ffffff;
+      border-left-color: #93c5fd;
+      padding-left: 1.25rem;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- ================= INÍCIO CABEÇALHO ================= -->
+  <header class="fixed top-0 w-full menu-bar-destaque backdrop-blur z-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Logomarca -->
+      <a href="index.html#inicio" class="flex items-center gap-2 text-white font-bold text-lg tracking-tight shrink-0">
+        <i data-lucide="cpu" class="w-6 h-6 text-blue-500"></i>
+        <span>VÉRTICE <span class="text-blue-400 font-normal">AUTOMAÇÃO</span></span>
+      </a>
+
+      <!-- Navegação Desktop (Barra de Menu em Destaque) -->
+      <nav aria-label="Menu principal" class="hidden md:flex items-center gap-1.5 bg-slate-900/80 border border-blue-500/40 rounded-lg px-2 py-1.5 shadow-inner">
+        <!-- Botão 01 - Serviços -->
+        <div class="relative menu-group group">
+          <a href="index.html#servicos" class="menu-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md text-sm font-semibold text-slate-100 cursor-pointer whitespace-nowrap">
+            <span>01 - Serviços</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-blue-300 transition-transform duration-200 group-hover:rotate-180 group-hover:text-white"></i>
+          </a>
+
+          <!-- Submenu de 01 - Serviços -->
+          <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-200 absolute left-0 top-full pt-2 w-64 z-50">
+            <ul class="bg-slate-900 border border-blue-500/50 rounded-lg shadow-xl shadow-slate-950/70 py-1.5 overflow-hidden">
+              <li>
+                <a href="servico-01.html" class="submenu-item block px-4 py-2.5 text-sm font-medium text-slate-200">
+                  <span class="block font-semibold">Serviço 01</span>
+                  <span class="block text-[11px] opacity-80">Programação de CLPs e IHMs</span>
+                </a>
+              </li>
+              <li>
+                <a href="servico-02.html" class="submenu-item block px-4 py-2.5 text-sm font-medium text-slate-200">
+                  <span class="block font-semibold">Serviço 02</span>
+                  <span class="block text-[11px] opacity-80">Telemetria e Indústria 4.0</span>
+                </a>
+              </li>
+              <li>
+                <a href="servico-03.html" class="submenu-item block px-4 py-2.5 text-sm font-medium text-slate-200">
+                  <span class="block font-semibold">Serviço 03</span>
+                  <span class="block text-[11px] opacity-80">Adequação NR-10 e NR-12</span>
+                </a>
+              </li>
+              <li>
+                <a href="servico-04.html" class="submenu-item block px-4 py-2.5 text-sm font-medium text-slate-200">
+                  <span class="block font-semibold">Serviço 04</span>
+                  <span class="block text-[11px] opacity-80">Painéis Elétricos e Retrofit</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <!-- Botão 02 - Sobre nós -->
+        <div class="relative menu-group group">
+          <a href="index.html#sobre" class="menu-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md text-sm font-semibold text-slate-100 cursor-pointer whitespace-nowrap">
+            <span>02 - Sobre nós</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-blue-300 transition-transform duration-200 group-hover:rotate-180 group-hover:text-white"></i>
+          </a>
+
+          <!-- Submenu de 02 - Sobre nós -->
+          <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-200 absolute left-0 top-full pt-2 w-64 z-50">
+            <ul class="bg-slate-900 border border-blue-500/50 rounded-lg shadow-xl shadow-slate-950/70 py-1.5 overflow-hidden">
+              <li>
+                <a href="sobre-historia-valores.html" class="submenu-item block px-4 py-2.5 text-sm font-medium text-slate-200">
+                  <span class="block font-semibold">02.1 - História e Valores</span>
+                  <span class="block text-[11px] opacity-80">Trajetória, missão e princípios</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <!-- Botão 03 - Provas | Cases -->
+        <div class="relative menu-group group">
+          <a href="index.html#inicio" class="menu-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md text-sm font-semibold text-slate-100 cursor-pointer whitespace-nowrap">
+            <span>03 - Provas | Cases</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-blue-300 transition-transform duration-200 group-hover:rotate-180 group-hover:text-white"></i>
+          </a>
+
+          <!-- Submenu de 03 - Provas | Cases -->
+          <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-200 absolute left-0 top-full pt-2 w-72 z-50">
+            <ul class="bg-slate-900 border border-blue-500/50 rounded-lg shadow-xl shadow-slate-950/70 py-1.5 overflow-hidden">
+              <li>
+                <a href="provas-portfolio-antes-depois.html" class="submenu-item block px-4 py-2.5 text-sm font-medium text-slate-200">
+                  <span class="block font-semibold">03.1 - Portfólio e Antes/Depois</span>
+                  <span class="block text-[11px] opacity-80">Resultados técnicos comprovados</span>
+                </a>
+              </li>
+              <li>
+                <a href="provas-avaliacoes-selos.html" class="submenu-item block px-4 py-2.5 text-sm font-medium text-slate-200">
+                  <span class="block font-semibold">03.2 - Avaliações e Selos</span>
+                  <span class="block text-[11px] opacity-80">Depoimentos e certificações</span>
+                </a>
+              </li>
+              <li>
+                <a href="provas-clientes-parceiros.html" class="submenu-item block px-4 py-2.5 text-sm font-medium text-slate-200">
+                  <span class="block font-semibold">03.3 - Clientes Parceiros</span>
+                  <span class="block text-[11px] opacity-80">Empresas atendidas em todo o país</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <!-- Botão 04 - Contato -->
+        <div class="relative menu-group group">
+          <a href="index.html#contato" class="menu-btn menu-btn-active inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md text-sm font-semibold text-slate-100 cursor-pointer whitespace-nowrap">
+            <span>04 - Contato</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-blue-300 transition-transform duration-200 group-hover:rotate-180 group-hover:text-white"></i>
+          </a>
+
+          <!-- Submenu de 04 - Contato -->
+          <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-200 absolute right-0 top-full pt-2 w-64 z-50">
+            <ul class="bg-slate-900 border border-blue-500/50 rounded-lg shadow-xl shadow-slate-950/70 py-1.5 overflow-hidden">
+              <li>
+                <a href="contato-orcamento.html" class="submenu-item submenu-item-active block px-4 py-2.5 text-sm font-medium text-slate-200">
+                  <span class="block font-semibold">04.1 - Formulário de Orçamento</span>
+                  <span class="block text-[11px] opacity-80">Solicite sua proposta técnica</span>
+                </a>
+              </li>
+              <li>
+                <a href="contato-dados-mapa.html" class="submenu-item block px-4 py-2.5 text-sm font-medium text-slate-200">
+                  <span class="block font-semibold">04.2 - Dados e Mapa</span>
+                  <span class="block text-[11px] opacity-80">Telefone, WhatsApp e localização</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Botão Menu Mobile -->
+      <button id="btn-menu" class="md:hidden text-slate-200 hover:text-white hover:bg-blue-600 p-2 rounded-md transition" aria-label="Abrir menu">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="menu-mobile" class="hidden md:hidden bg-slate-900 border-t border-blue-500/40 px-4 py-4 space-y-2 text-sm text-slate-200">
+      <div>
+        <button type="button" data-mobile-toggle="sub-01" class="w-full flex items-center justify-between px-3 py-2 rounded-md font-semibold hover:bg-blue-600 hover:text-white transition">
+          <span>01 - Serviços</span>
+          <i data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-200"></i>
+        </button>
+        <div id="sub-01" class="hidden mt-1 ml-4 pl-3 border-l-2 border-blue-500/50 space-y-1">
+          <a href="servico-01.html" class="block px-3 py-2 rounded-md text-slate-300 hover:bg-blue-600 hover:text-white transition">Serviço 01</a>
+          <a href="servico-02.html" class="block px-3 py-2 rounded-md text-slate-300 hover:bg-blue-600 hover:text-white transition">Serviço 02</a>
+          <a href="servico-03.html" class="block px-3 py-2 rounded-md text-slate-300 hover:bg-blue-600 hover:text-white transition">Serviço 03</a>
+          <a href="servico-04.html" class="block px-3 py-2 rounded-md text-slate-300 hover:bg-blue-600 hover:text-white transition">Serviço 04</a>
+        </div>
+      </div>
+      <div>
+        <button type="button" data-mobile-toggle="sub-02" class="w-full flex items-center justify-between px-3 py-2 rounded-md font-semibold hover:bg-blue-600 hover:text-white transition">
+          <span>02 - Sobre nós</span>
+          <i data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-200"></i>
+        </button>
+        <div id="sub-02" class="hidden mt-1 ml-4 pl-3 border-l-2 border-blue-500/50 space-y-1">
+          <a href="sobre-historia-valores.html" class="block px-3 py-2 rounded-md text-slate-300 hover:bg-blue-600 hover:text-white transition">02.1 - História e Valores</a>
+        </div>
+      </div>
+      <div>
+        <button type="button" data-mobile-toggle="sub-03" class="w-full flex items-center justify-between px-3 py-2 rounded-md font-semibold hover:bg-blue-600 hover:text-white transition">
+          <span>03 - Provas | Cases</span>
+          <i data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-200"></i>
+        </button>
+        <div id="sub-03" class="hidden mt-1 ml-4 pl-3 border-l-2 border-blue-500/50 space-y-1">
+          <a href="provas-portfolio-antes-depois.html" class="block px-3 py-2 rounded-md text-slate-300 hover:bg-blue-600 hover:text-white transition">03.1 - Portfólio e Antes/Depois</a>
+          <a href="provas-avaliacoes-selos.html" class="block px-3 py-2 rounded-md text-slate-300 hover:bg-blue-600 hover:text-white transition">03.2 - Avaliações e Selos</a>
+          <a href="provas-clientes-parceiros.html" class="block px-3 py-2 rounded-md text-slate-300 hover:bg-blue-600 hover:text-white transition">03.3 - Clientes Parceiros</a>
+        </div>
+      </div>
+      <div>
+        <button type="button" data-mobile-toggle="sub-04" class="w-full flex items-center justify-between px-3 py-2 rounded-md font-semibold hover:bg-blue-600 hover:text-white transition">
+          <span>04 - Contato</span>
+          <i data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-200"></i>
+        </button>
+        <div id="sub-04" class="hidden mt-1 ml-4 pl-3 border-l-2 border-blue-500/50 space-y-1">
+          <a href="contato-orcamento.html" class="block px-3 py-2 rounded-md bg-blue-600 text-white font-semibold transition">04.1 - Formulário de Orçamento</a>
+          <a href="contato-dados-mapa.html" class="block px-3 py-2 rounded-md text-slate-300 hover:bg-blue-600 hover:text-white transition">04.2 - Dados e Mapa</a>
+        </div>
+      </div>
+    </div>
+  </header>
+  <!-- ================= FIM CABEÇALHO ================= -->
+
+  <!-- ================= HERO ================= -->
+  <section class="pt-32 pb-16 bg-slate-900 text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav aria-label="Navegação estrutural" class="flex items-center gap-2 text-xs text-slate-400 mb-6">
+        <a href="index.html#inicio" class="hover:text-blue-400 transition">Início</a>
+        <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+        <span class="text-slate-300">04 - Contato</span>
+        <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+        <span class="text-blue-400 font-semibold">04.1 - Formulário de Orçamento</span>
+      </nav>
+      <div class="max-w-3xl">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-400 text-xs font-semibold uppercase tracking-wider mb-6">
+          <i data-lucide="calculator" class="w-4 h-4"></i>
+          Proposta Técnica Sob Medida
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-bold tracking-tight leading-tight mb-4">
+          Solicite um Orçamento Técnico
+        </h1>
+        <p class="text-slate-400 text-lg leading-relaxed">
+          Preencha os detalhes da sua necessidade industrial para que nossa equipe de engenharia prepare uma estimativa técnica e comercial personalizada.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FORMULÁRIO DE ORÇAMENTO ================= -->
+  <section class="py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-white p-8 sm:p-10 rounded-2xl border border-slate-200 shadow-sm">
+        <form id="form-orcamento" class="space-y-6">
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="orc-nome" class="block text-xs font-semibold text-slate-700 uppercase mb-1.5">Nome Completo *</label>
+              <input type="text" id="orc-nome" required placeholder="Ex: Eng. João Paulo"
+                class="w-full px-4 py-2.5 rounded-md border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+            </div>
+            <div>
+              <label for="orc-empresa" class="block text-xs font-semibold text-slate-700 uppercase mb-1.5">Empresa / Indústria *</label>
+              <input type="text" id="orc-empresa" required placeholder="Ex: Indústria Beta Ltda"
+                class="w-full px-4 py-2.5 rounded-md border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="orc-email" class="block text-xs font-semibold text-slate-700 uppercase mb-1.5">E-mail Corporativo *</label>
+              <input type="email" id="orc-email" required placeholder="nome@empresa.com.br"
+                class="w-full px-4 py-2.5 rounded-md border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+            </div>
+            <div>
+              <label for="orc-telefone" class="block text-xs font-semibold text-slate-700 uppercase mb-1.5">Telefone / WhatsApp *</label>
+              <input type="tel" id="orc-telefone" required placeholder="(67) 99999-0000"
+                class="w-full px-4 py-2.5 rounded-md border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="orc-servico" class="block text-xs font-semibold text-slate-700 uppercase mb-1.5">Serviço Desejado *</label>
+              <select id="orc-servico" required class="w-full px-4 py-2.5 rounded-md border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-600">
+                <option value="">Selecione uma opção...</option>
+                <option value="Serviço 01">Serviço 01 — Programação de CLPs, IHMs e SCADA</option>
+                <option value="Serviço 02">Serviço 02 — Telemetria e Indústria 4.0</option>
+                <option value="Serviço 03">Serviço 03 — Adequação NR-10 e NR-12</option>
+                <option value="Serviço 04">Serviço 04 — Painéis Elétricos e Retrofit</option>
+                <option value="Múltiplos">Projeto Integrado (Múltiplos Serviços)</option>
+              </select>
+            </div>
+            <div>
+              <label for="orc-prazo" class="block text-xs font-semibold text-slate-700 uppercase mb-1.5">Prazo / Urgência</label>
+              <select id="orc-prazo" class="w-full px-4 py-2.5 rounded-md border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-600">
+                <option value="Imediato">Urgente (até 15 dias)</option>
+                <option value="Curto">Curto prazo (30 a 60 dias)</option>
+                <option value="Planejamento">Planejamento anual / Orçamentação</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="orc-detalhes" class="block text-xs font-semibold text-slate-700 uppercase mb-1.5">Descrição Técnica da Demanda *</label>
+            <textarea id="orc-detalhes" rows="5" required placeholder="Informe quantidade de máquinas, marca de CLP/inversor (se houver), cidade da planta e objetivo do projeto..."
+              class="w-full px-4 py-2.5 rounded-md border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600"></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+            <p class="text-xs text-slate-500">Retorno técnico estimado em até 1 dia útil.</p>
+            <button type="submit" class="bg-blue-600 hover:bg-blue-500 text-white font-semibold px-7 py-3 rounded-md text-sm transition inline-flex items-center gap-2">
+              Enviar Pedido de Orçamento
+              <i data-lucide="send" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <div id="orc-sucesso" class="hidden text-sm text-emerald-800 bg-emerald-50 border border-emerald-200 px-5 py-4 rounded-lg">
+            <strong>Solicitação de orçamento registrada com sucesso!</strong> Nossa equipe comercial e de engenharia entrará em contato em breve com o protocolo do seu atendimento.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= INÍCIO RODAPÉ ================= -->
+  <footer class="bg-slate-900 text-slate-400 py-10 border-t border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm">
+      <p>© 2026 Vértice Automação Industrial. Todos os direitos reservados.</p>
+      <p class="text-xs text-slate-500">Projeto modelo para publicação no GitHub Pages</p>
+    </div>
+  </footer>
+  <!-- ================= FIM RODAPÉ ================= -->
+
+  <!-- Scripts de Interação -->
+  <script>
+    lucide.createIcons();
+
+    const btnMenu = document.getElementById('btn-menu');
+    const menuMobile = document.getElementById('menu-mobile');
+    btnMenu.addEventListener('click', () => {
+      menuMobile.classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('[data-mobile-toggle]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = document.getElementById(btn.getAttribute('data-mobile-toggle'));
+        const icon = btn.querySelector('svg');
+        if (target) target.classList.toggle('hidden');
+        if (icon) icon.classList.toggle('rotate-180');
+      });
+    });
+  </script>
+  <script>
+    const formOrc = document.getElementById('form-orcamento');
+    const msgOrc = document.getElementById('orc-sucesso');
+    formOrc.addEventListener('submit', (e) => {
+      e.preventDefault();
+      msgOrc.classList.remove('hidden');
+      formOrc.reset();
+    });
+  </script>
+</body>
+</html>
